@@ -46,7 +46,7 @@ This document provides in-depth explanations of all concepts, features, and conf
   "name": "My Homepage",
   "description": "Smoke test",
   "type": "web_app",
-  "testCaseId": "BANK-123",
+  "testCaseId": "TEST-123",
   "screenshotLevel": "ERROR",
   "testDataRef": "File:data.json",
   "startURL": "https://www.my.ch",
