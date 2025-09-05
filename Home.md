@@ -14,9 +14,8 @@ This document provides in-depth explanations of all concepts, features, and conf
 5. [Reporting](#reporting)
 6. [Logging](#logging)
 7. [Screenshots](#screenshots)
-8. [Proxy Settings](#proxy-settings)
-9. [Enumerations](#enumerations)
-10. [Configuration Files](#configuration-files)
+8. [Enumerations](#enumerations)
+9. [Configuration Files](#configuration-files)
 
 ---
 
