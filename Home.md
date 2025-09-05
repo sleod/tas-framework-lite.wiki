@@ -30,7 +30,7 @@ This document provides in-depth explanations of all concepts, features, and conf
 - `name`: Unique test case name (mandatory).
 - `description`: Text description (mandatory).
 - `type`: Defines test type → selects driver automatically (mandatory).  
-  Supported: `app`, `web_app`, `web_app_remote`, `mobile_app`, `mobile_web_app`, `mobile_ios`, `mobile_android`, `rest`
+  Supported: `app`, `web_app`, `web_app_remote`, `rest`
 - `testCaseId`: Original test management ID (mandatory).
 - `testCaseIdMap`: Mapping IDs across platforms (optional).
 - `requirement`: Reference to requirement ID or link (optional).
@@ -65,9 +65,8 @@ This document provides in-depth explanations of all concepts, features, and conf
 - Supports:
   - **Selenium (Selenide)** for Web
   - **Playwright** for Web
-  - **Appium** for iOS/Android
 - Automatic driver download & version check:
-  - Strategy: `AUTO`, `AzureDevOps`, `SharedFile`, `Online`
+  - Strategy: `AUTO`, `SharedFile`, `Online`
   - Config via `driverDownloadConfig.json`
 - Remote and mobile drivers initialized via `driverConfig/*.json`
 
@@ -79,7 +78,6 @@ This document provides in-depth explanations of all concepts, features, and conf
   "browser": "chrome",
   "downloadLink": "https://storage.googleapis.com/chrome-for-testing-public/",
   "lastKnownGoodVersions": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json",
-  "azureDevOpsLink": "Git - Framework/Drivers/",
   "sharedFileLink": "shared/drivers.zip",
   "proxyHost": "",
   "proxyPort": ""
@@ -122,20 +120,12 @@ Assertion.assertEquals(200, driver.getStatus(resp));
 
 ## Test Management Integrations
 
-### Azure DevOps
-- Requires `azureDevOpsConfig.json` + `azureDevOpsExecution.json`.
-- Supports:
-  - Full run of plan/suite
-  - Retest of failed test cases
-  - Selected test cases by ID
-- Sync enabled via `TestCaseRunner` setup.
-
 ### JIRA / Xray
 - Configured via `jiraConfig.json` and `jiraExecutionConfig.json`.
 - Requires Atlassian `JIRA_CLIENT_ID` + `JIRA_CLIENT_SECRET` as environment variables.
 - Supports test execution, result import, evidence sync.
 
-### Microfocus QC
+### HP QC
 - Connector via `qcConfig.json`.
 - Supports test case creation, test set management, run execution, result sync.
 
@@ -149,7 +139,7 @@ Assertion.assertEquals(200, driver.getStatus(resp));
   - **Overview**: general stats
   - **Suites**: project-based structure
   - **Statuses**: Passed, Failed, Skipped, Broken
-  - **Parameters & Links**: test data + external IDs (JIRA, Azure, QC)
+  - **Parameters & Links**: test data + external IDs (JIRA, QC)
 - Error handling mapped to Allure statuses via exceptions:
   - `TestDataLoadException` → Skipped
   - `TestStoppedException` → configurable status
@@ -186,21 +176,6 @@ public void searchText(String text) {
 
 ---
 
-## Proxy Settings
-
-- Defined in `proxyConfig.json`:
-```json
-{
-  "proxyHost": "proxy.domain.ch",
-  "proxyPort": "3123",
-  "proxyUser": "",
-  "proxyPass": "",
-  "proxyExclude": ["my.ch", "internal.net"]
-}
-```
-
----
-
 ## Enumerations
 
 Framework provides enums for safe configuration:
@@ -210,15 +185,13 @@ Framework provides enums for safe configuration:
 - **WebDrivers:** CHROME, EDGE, PLAYWRIGHT
 - **File Formats:** JSON, XLS, XLSX, CSV, SQL
 - **Image Formats:** JPG, PNG
-- **DownloadStrategy:** AUTO, AZURE_DEV_OPS, ONLINE, SHARED_FILE
+- **DownloadStrategy:** AUTO, ONLINE, SHARED_FILE
 
 ---
 
 ## Configuration Files
 
 - **driverDownloadConfig.json** → controls driver download
-- **proxyConfig.json** → proxy settings
-- **azureDevOpsConfig.json** / **azureDevOpsExecution.json**
 - **jiraConfig.json** / **jiraExecutionConfig.json**
 - **qcConfig.json**
 - **driverConfig/*.json** → remote/mobile driver definitions
@@ -231,7 +204,7 @@ TAS Framework Lite provides:
 - Unified JSON-based test definitions
 - Multi-driver support (Web, Mobile, API)
 - REST client utilities
-- External integrations (Azure DevOps, JIRA, QC)
+- External integrations (JIRA, QC)
 - Logging, reporting, screenshots, proxy handling
 - Extensible architecture with enumerations & config files
 
