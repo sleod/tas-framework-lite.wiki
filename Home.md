@@ -179,7 +179,7 @@ public void searchText(String text) {
 ## Enumerations
 
 Framework provides enums for safe configuration:
-- **Test Types:** APP, WEB_APP, MOBILE_IOS, MOBILE_ANDROID, MOBILE_APP, REST
+- **Test Types:** APP, WEB_APP, REST
 - **Statuses:** PASS, FAIL, SKIPPED, BROKEN, NO_RUN, COMPLETE, NOT_COMPLETE
 - **Browsers:** CHROME, EDGE, FIREFOX, CHROMIUM
 - **WebDrivers:** CHROME, EDGE, PLAYWRIGHT
